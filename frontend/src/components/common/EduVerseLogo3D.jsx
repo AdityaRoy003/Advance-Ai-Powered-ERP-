@@ -167,3 +167,4 @@ export default function EduVerseLogo3D({
     </div>
   );
 }
+

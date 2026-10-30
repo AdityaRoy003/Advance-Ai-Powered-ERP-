@@ -157,3 +157,4 @@ export function initDynamic3DFavicon() {
     document.removeEventListener('visibilitychange', handleVisibilityChange);
   };
 }
+
