@@ -713,7 +713,7 @@ export default function DashboardLayout() {
                   })
                 )}
 
-                {/* Compact Quick Settings Row */}
+                {/* Compact Quick Settings Row (features not on mobile top bar) */}
                 <div className="pt-2 mt-1 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-xs font-semibold">
                   <button
                     type="button"
@@ -723,14 +723,21 @@ export default function DashboardLayout() {
                     <FaUniversalAccess className={highContrast || largeText ? 'text-teal-400' : 'text-slate-400'} />
                     <span>Display</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/70 border border-slate-700/60 text-slate-200"
-                  >
-                    {theme === 'dark' ? <FaSun className="text-yellow-400" /> : <FaMoon className="text-indigo-400" />}
-                    <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-                  </button>
+                  <div className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/70 border border-slate-700/60 text-slate-200 min-w-0">
+                    <FaGlobe className="text-slate-400 shrink-0" />
+                    <select
+                      value={currentLang}
+                      onChange={e => changeLanguage(e.target.value)}
+                      aria-label="Interface language"
+                      className="bg-transparent border-none text-xs font-semibold text-slate-200 focus:outline-none w-full cursor-pointer truncate"
+                    >
+                      {languages.map(l => (
+                        <option key={l.code} value={l.code} className="bg-[#111827] text-white">
+                          {l.flag} {l.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
               </div>
 
@@ -1231,52 +1238,43 @@ export default function DashboardLayout() {
         {/* ─── AUTHENTICATED ERP FOOTER ─── */}
         <DashboardFooter />
 
-        {/* ─── MOBILE BOTTOM NAVIGATION BAR ─── */}
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#111827]/95 backdrop-blur-lg border-t border-slate-800/80 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] flex items-center justify-around shadow-2xl">
+        {/* ─── MOBILE BOTTOM NAVIGATION BAR (No duplicates with top bar) ─── */}
+        <nav
+          aria-label="Primary mobile navigation"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#111827]/95 backdrop-blur-lg border-t border-slate-800/80 px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] grid grid-cols-3 items-center shadow-2xl"
+        >
           <Link
             to={menuItems[0]?.path || '/dashboard'}
-            className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition ${
+            aria-label="Dashboard"
+            className={`flex flex-col items-center gap-1 py-1 rounded-xl transition ${
               activePath === menuItems[0]?.path ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-white'
             }`}
           >
             <span className="text-base">{menuItems[0]?.icon || <FaChartBar />}</span>
-            <span className="text-[10px]">Dashboard</span>
+            <span className="text-[11px] leading-none">Dashboard</span>
           </Link>
 
           <Link
             to="/dashboard/chat"
-            className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition ${
+            aria-label="Chat"
+            className={`flex flex-col items-center gap-1 py-1 rounded-xl transition ${
               activePath === '/dashboard/chat' ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-white'
             }`}
           >
             <span className="text-base"><FaComments /></span>
-            <span className="text-[10px]">Chat</span>
+            <span className="text-[11px] leading-none">Chat</span>
           </Link>
 
           <button
-            onClick={() => setShowGlobalSearch(true)}
-            className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-400 hover:text-white transition"
-          >
-            <span className="text-base"><FaSearch /></span>
-            <span className="text-[10px]">Search</span>
-          </button>
-
-          <button
+            type="button"
             onClick={openVoiceAssistant}
-            className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition ${
+            aria-label="Open Voice AI Assistant"
+            className={`flex flex-col items-center gap-1 py-1 rounded-xl transition ${
               isVoiceListening ? 'text-rose-400 font-bold animate-pulse' : 'text-pink-400 hover:text-pink-300'
             }`}
           >
             <span className="text-base"><FaMicrophone /></span>
-            <span className="text-[10px]">Voice AI</span>
-          </button>
-
-          <button
-            onClick={() => setMobileDrawerOpen(true)}
-            className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-400 hover:text-white transition"
-          >
-            <span className="text-base"><FaBars /></span>
-            <span className="text-[10px]">Menu</span>
+            <span className="text-[11px] leading-none">Voice AI</span>
           </button>
         </nav>
       </div>
@@ -1306,13 +1304,22 @@ export default function DashboardLayout() {
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search students, teachers, courses, fees, books, documents…"
-                  className="flex-1 bg-transparent text-white text-sm font-semibold focus:outline-none placeholder-slate-500"
+                  aria-label="Global search"
+                  className="flex-1 min-w-0 bg-transparent text-white text-sm font-semibold focus:outline-none placeholder-slate-500"
                 />
-                <kbd className="px-2 py-1 rounded-lg bg-slate-800 text-xxs font-mono text-slate-500">ESC</kbd>
+                <kbd className="hidden sm:inline-block px-2 py-1 rounded-lg bg-slate-800 text-xxs font-mono text-slate-500">ESC</kbd>
+                <button
+                  type="button"
+                  onClick={() => setShowGlobalSearch(false)}
+                  aria-label="Close search"
+                  className="sm:hidden w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 text-slate-300 hover:text-white shrink-0"
+                >
+                  <FaTimes size={13} />
+                </button>
               </div>
 
               {/* Category filters */}
-              <div className="flex items-center gap-2 px-5 py-3 border-b border-slate-800 overflow-x-auto scrollbar-none">
+              <div className="flex items-center gap-2 px-3.5 sm:px-5 py-3 border-b border-slate-800 overflow-x-auto no-scrollbar">
                 {searchCategories.map(cat => (
                   <button
                     key={cat}
