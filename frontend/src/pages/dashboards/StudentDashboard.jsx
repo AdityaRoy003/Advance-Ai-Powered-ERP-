@@ -238,12 +238,15 @@ export default function StudentDashboard() {
     }
   };
 
-  // Dynamic user data computations
-  const name = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Student' : 'Student';
-  const dept = user?.department || studentProfile?.department || 'Computer Science';
+  // Dynamic user data computations (title-cased, honest empty states)
+  const rawName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '';
+  const name = rawName
+    ? rawName.replace(/\b\w/g, (c) => c.toUpperCase())
+    : 'Student';
+  const dept = user?.department || studentProfile?.department || 'General';
   const email = user?.email || 'student@eduverse.com';
   const studentId = studentProfile?.rollNumber || user?.studentId || user?.enrollmentNo || (user?._id ? `STU-${user._id.slice(-6).toUpperCase()}` : 'STU-ACTIVE');
-  const programName = studentProfile?.className || user?.program || `${dept} Degree Program`;
+  const programName = studentProfile?.className || user?.program || `${dept} Program`;
 
   const calculatedCGPA = studentProfile?.gpa 
     ? Number(studentProfile.gpa).toFixed(2)
@@ -252,35 +255,46 @@ export default function StudentDashboard() {
           const val = Number(r.score || r.gpa || 0);
           return acc + (val > 10 ? val / 25 : val);
         }, 0) / resultsList.length).toFixed(2)
-      : (user?.gpa || '3.85');
+      : (user?.gpa ? Number(user.gpa).toFixed(2) : null);
+
+  // Semantic attendance status (never show scary warning or green when 0 sessions)
+  const hasAttendanceSessions = attendanceData.total > 0;
+  const attendanceMeta = !hasAttendanceSessions
+    ? { label: 'No sessions yet', short: 'No data', color: 'text-slate-300', badgeClass: 'bg-slate-800/80 text-slate-300 border-slate-700' }
+    : attendanceData.percentage >= 75
+      ? { label: 'On Track (≥ 75%)', short: 'On track', color: 'text-emerald-400', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+      : attendanceData.percentage >= 65
+        ? { label: 'At Risk (65–74%)', short: 'At risk', color: 'text-amber-400', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' }
+        : { label: 'Critical (< 65%)', short: 'Critical', color: 'text-rose-400', badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30' };
 
   return (
-    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-8 text-xs font-semibold pb-16">
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="w-full min-w-0 overflow-x-hidden flex flex-col gap-5 sm:gap-7 text-xs font-semibold pb-12 sm:pb-16">
       
       {/* Top Banner Header */}
-      <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-6 relative overflow-hidden">
-        <div className="z-10 flex flex-col gap-1">
-          <span className="text-white/80 font-bold uppercase tracking-widest text-xxs">Student Academic Hub</span>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Welcome, {name}</h1>
-          <p className="opacity-95 text-xs">{dept} Department • {programName} • ID: {studentId}</p>
+      <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl sm:rounded-3xl p-4 sm:p-7 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden">
+        <div className="z-10 flex flex-col gap-1 min-w-0">
+          <span className="text-white/80 font-bold uppercase tracking-widest text-[11px]">Student Home</span>
+          <h1 className="text-xl sm:text-3xl font-black tracking-tight break-words">Welcome, {name}</h1>
+          <p className="opacity-90 text-xs leading-snug">{dept} • {programName} • ID: {studentId}</p>
         </div>
 
-        <div className="z-10 flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-          <div className="bg-white/15 px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-2xl backdrop-blur-md border border-white/20 text-center font-mono">
-            <span className="text-[10px] sm:text-xxs uppercase tracking-wider block opacity-80">Overall CGPA</span>
-            <span className="text-lg sm:text-xl font-black">{calculatedCGPA} / 4.0</span>
+        <div className="z-10 flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
+          <div className="bg-white/15 px-3.5 py-2 rounded-xl sm:rounded-2xl backdrop-blur-md border border-white/20 text-left sm:text-center font-mono flex-1 sm:flex-none min-w-[115px]">
+            <span className="text-[11px] uppercase tracking-wider block opacity-85 font-sans">CGPA</span>
+            <span className="text-base sm:text-xl font-black">{calculatedCGPA ? `${calculatedCGPA} / 4.0` : '—'}</span>
           </div>
           <button 
             onClick={() => setActiveTab('attendance')}
-            className="bg-white text-indigo-900 hover:bg-slate-100 font-bold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs shadow-lg transition flex items-center gap-2"
+            className="bg-white text-indigo-900 hover:bg-slate-100 font-bold px-3.5 sm:px-4 py-2.5 rounded-xl sm:rounded-2xl text-xs shadow-lg transition flex items-center justify-center gap-2 flex-1 sm:flex-none whitespace-nowrap"
           >
-            <FaUserClock /> Attendance ({attendanceData.percentage}%)
+            <FaUserClock /> {hasAttendanceSessions ? `Attendance (${attendanceData.percentage}%)` : 'Attendance'}
           </button>
         </div>
       </div>
 
-      {/* 20-Section Student Navigation Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800 scrollbar-thin -mx-1 px-1">
+      {/* Scrollable Student Tab Bar with Edge Fade Cue */}
+      <div className="relative min-w-0">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-fade-x pb-2 pr-8 border-b border-slate-200 dark:border-slate-800">
         {[
           { id: 'overview', label: 'Dashboard', icon: <FaBolt /> },
           { id: 'profile', label: 'Profile', icon: <FaUser /> },
@@ -290,7 +304,7 @@ export default function StudentDashboard() {
           { id: 'exams', label: 'Exams', icon: <FaFileSignature /> },
           { id: 'results', label: 'Results', icon: <FaTrophy /> },
           { id: 'timetable', label: 'Timetable', icon: <FaCalendarAlt /> },
-          { id: 'study_material', label: 'Study Material', icon: <FaFileAlt /> },
+          { id: 'study_material', label: 'Materials', icon: <FaFileAlt /> },
           { id: 'library', label: 'Library', icon: <FaBook /> },
           { id: 'fees', label: 'Fees', icon: <FaCreditCard /> },
           { id: 'transport', label: 'Transport', icon: <FaBus /> },
@@ -301,13 +315,13 @@ export default function StudentDashboard() {
           { id: 'events', label: 'Events', icon: <FaCalendarCheck /> },
           { id: 'placement', label: 'Placement', icon: <FaBriefcase /> },
           { id: 'certificates', label: 'Certificates', icon: <FaCertificate /> },
-          { id: 'ai_assistant', label: 'AI Assistant', icon: <FaRobot /> },
+          { id: 'ai_assistant', label: 'AI Tutor', icon: <FaRobot /> },
           { id: 'support', label: 'Support', icon: <FaHeadset /> }
         ].map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-bold whitespace-nowrap transition text-xs ${
+            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-bold whitespace-nowrap transition text-xs shrink-0 ${
               activeTab === tab.id 
                 ? 'bg-indigo-600 text-white shadow-md' 
                 : 'bg-slate-900/70 text-slate-400 hover:text-white border border-slate-800'
@@ -317,27 +331,61 @@ export default function StudentDashboard() {
             <span>{tab.label}</span>
           </button>
         ))}
+        </div>
       </div>
 
       {/* ─── TAB 1: MAIN OVERVIEW DASHBOARD WIDGETS ─── */}
       {activeTab === 'overview' && (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-5 sm:gap-7">
           
-          {/* Quick Stats Banner */}
+          {/* First-time Getting Started Checklist (shown when account has no sessions or courses yet) */}
+          {!hasAttendanceSessions && courses.length === 0 && (
+            <div className="p-4 sm:p-5 rounded-2xl border border-indigo-500/25 bg-indigo-500/10 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-extrabold text-white">Quick Start Guide</h2>
+                  <p className="text-xs text-slate-300 mt-0.5">Your account is ready — explore these first steps.</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {[
+                  { step: '1', title: 'Browse Courses', desc: 'View your term subjects', tab: 'courses' },
+                  { step: '2', title: 'Check Timetable', desc: 'See lecture slots & rooms', tab: 'timetable' },
+                  { step: '3', title: 'Complete Profile', desc: 'Verify your academic details', tab: 'profile' }
+                ].map((item) => (
+                  <button
+                    key={item.step}
+                    onClick={() => setActiveTab(item.tab)}
+                    className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 text-left transition"
+                  >
+                    <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white font-black text-xs flex items-center justify-center shrink-0">
+                      {item.step}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-xs font-bold text-white truncate">{item.title}</span>
+                      <span className="block text-[11px] text-slate-400 truncate">{item.desc}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Quick Stats Banner (Semantic Colors) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 font-mono">
             {[
-              { label: 'Attendance', val: `${attendanceData.percentage}%`, desc: 'Live Session Rate', color: 'text-emerald-400', icon: <FaUserClock /> },
-              { label: 'Enrolled Courses', val: `${courses.length}`, desc: 'Active Term', color: 'text-indigo-400', icon: <FaBookOpen /> },
-              { label: 'Pending Tasks', val: `${assignments.filter(a => a.status === 'Pending').length}`, desc: 'Due this term', color: 'text-amber-400', icon: <FaClipboardList /> },
-              { label: 'Upcoming Exams', val: `${examsList.length}`, desc: 'Schedules active', color: 'text-purple-400', icon: <FaFileSignature /> }
+              { label: 'Attendance', val: hasAttendanceSessions ? `${attendanceData.percentage}%` : '—', desc: attendanceMeta.short, color: attendanceMeta.color, icon: <FaUserClock /> },
+              { label: 'Courses', val: `${courses.length}`, desc: 'Active term', color: 'text-indigo-400', icon: <FaBookOpen /> },
+              { label: 'Pending Tasks', val: `${assignments.filter(a => a.status === 'Pending').length}`, desc: 'Due soon', color: 'text-amber-400', icon: <FaClipboardList /> },
+              { label: 'Exams', val: `${examsList.length}`, desc: 'Scheduled', color: 'text-purple-400', icon: <FaFileSignature /> }
             ].map((s, i) => (
-              <div key={i} className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-800 bg-[#111827]/60 flex justify-between items-center min-w-0">
+              <div key={i} className="p-3.5 sm:p-5 rounded-2xl border border-slate-800 bg-[#111827]/60 flex justify-between items-center gap-2 min-w-0">
                 <div className="flex flex-col gap-0.5 min-w-0">
-                  <span className="text-[10px] sm:text-xxs uppercase tracking-wider text-slate-400 font-sans font-bold truncate">{s.label}</span>
+                  <span className="text-[11px] uppercase tracking-wider text-slate-400 font-sans font-bold truncate">{s.label}</span>
                   <span className={`text-xl sm:text-2xl font-black ${s.color} truncate`}>{s.val}</span>
-                  <span className="text-[10px] sm:text-xxs text-slate-500 font-sans truncate">{s.desc}</span>
+                  <span className="text-[11px] text-slate-500 font-sans truncate">{s.desc}</span>
                 </div>
-                <div className="text-xl sm:text-2xl text-slate-700 shrink-0">{s.icon}</div>
+                <div className="text-lg sm:text-2xl text-slate-700 shrink-0">{s.icon}</div>
               </div>
             ))}
           </div>
@@ -386,19 +434,19 @@ export default function StudentDashboard() {
                 {resultsList.length === 0 ? (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
                     <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col gap-1 text-center">
-                      <span className="text-xxs text-slate-400 font-sans">Current CGPA</span>
-                      <span className="text-xl font-black text-indigo-400">{calculatedCGPA}</span>
-                      <span className="text-xxs text-emerald-400 font-sans">Verified Standing</span>
+                      <span className="text-xs text-slate-400 font-sans">Current CGPA</span>
+                      <span className="text-xl font-black text-indigo-400">{calculatedCGPA || '—'}</span>
+                      <span className="text-[11px] text-slate-400 font-sans">{calculatedCGPA ? 'Verified Standing' : 'No grades yet'}</span>
                     </div>
                     <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col gap-1 text-center">
-                      <span className="text-xxs text-slate-400 font-sans">Active Courses</span>
+                      <span className="text-xs text-slate-400 font-sans">Active Courses</span>
                       <span className="text-xl font-black text-purple-400">{courses.length}</span>
-                      <span className="text-xxs text-slate-400 font-sans">Current Semester</span>
+                      <span className="text-[11px] text-slate-400 font-sans">Current Semester</span>
                     </div>
                     <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col gap-1 text-center">
-                      <span className="text-xxs text-slate-400 font-sans">Attendance</span>
-                      <span className="text-xl font-black text-emerald-400">{attendanceData.percentage}%</span>
-                      <span className="text-xxs text-emerald-400 font-sans">Good Conduct</span>
+                      <span className="text-xs text-slate-400 font-sans">Attendance</span>
+                      <span className={`text-xl font-black ${attendanceMeta.color}`}>{hasAttendanceSessions ? `${attendanceData.percentage}%` : '—'}</span>
+                      <span className={`text-[11px] font-sans ${attendanceMeta.color}`}>{attendanceMeta.short}</span>
                     </div>
                   </div>
                 ) : (
@@ -584,27 +632,38 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 4: ATTENDANCE ─── */}
       {activeTab === 'attendance' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
-          <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaUserClock className="text-emerald-400" /> Attendance Ledger</h2>
-            <span className="text-base font-black text-emerald-400 font-mono">{attendanceData.percentage}% Overall</span>
+        <div className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-4 sm:gap-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <FaUserClock className="text-indigo-400 shrink-0" /> Attendance
+            </h2>
+            <span className={`px-3 py-1 rounded-full border text-xs font-bold font-mono ${attendanceMeta.badgeClass}`}>
+              {hasAttendanceSessions ? `${attendanceData.percentage}% Overall` : 'No sessions yet'}
+            </span>
           </div>
-          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <span className="text-xxs uppercase tracking-wider text-slate-400 block font-bold">Total Sessions</span>
-              <span className="text-xl font-black text-white font-mono mt-1 block">{attendanceData.total}</span>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <span className="text-[11px] uppercase tracking-wider text-slate-400 block font-bold">Total Classes</span>
+              <span className="text-xl sm:text-2xl font-black text-white font-mono mt-1 block">{attendanceData.total}</span>
             </div>
-            <div>
-              <span className="text-xxs uppercase tracking-wider text-slate-400 block font-bold">Attended Sessions</span>
-              <span className="text-xl font-black text-emerald-400 font-mono mt-1 block">{attendanceData.attended}</span>
+            <div className="p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <span className="text-[11px] uppercase tracking-wider text-slate-400 block font-bold">Attended</span>
+              <span className={`text-xl sm:text-2xl font-black font-mono mt-1 block ${hasAttendanceSessions ? 'text-emerald-400' : 'text-slate-400'}`}>{attendanceData.attended}</span>
             </div>
-            <div>
-              <span className="text-xxs uppercase tracking-wider text-slate-400 block font-bold">Eligibility Status</span>
-              <span className="text-xl font-black text-indigo-400 font-mono mt-1 block">
-                {attendanceData.percentage >= 75 ? 'Qualified (>= 75%)' : 'Warning (< 75%)'}
+            <div className="p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800 col-span-2 sm:col-span-1">
+              <span className="text-[11px] uppercase tracking-wider text-slate-400 block font-bold">Status</span>
+              <span className={`text-base sm:text-lg font-black mt-1 block ${attendanceMeta.color}`}>
+                {attendanceMeta.label}
               </span>
             </div>
           </div>
+
+          {!hasAttendanceSessions && (
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Your attendance summary will update automatically once your faculty records classes for this term.
+            </p>
+          )}
         </div>
       )}
 

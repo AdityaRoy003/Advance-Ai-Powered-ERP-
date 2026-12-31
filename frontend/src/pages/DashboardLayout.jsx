@@ -17,7 +17,7 @@ import {
   FaMicrophone, FaCubes, FaBookOpen, FaHeartbeat, FaFlask, FaTrophy, FaUserFriends, FaAward,
   FaUtensils, FaLeaf, FaWrench, FaBoxes, FaCogs, FaPuzzlePiece, FaCode, FaCrown, FaLaptopCode, FaUserShield, FaGlobe, FaUniversalAccess, FaClipboardCheck, FaUsers,
   FaCalendarAlt, FaUserTie, FaBalanceScale, FaTasks, FaBug, FaChevronDown, FaPlus,
-  FaFileImport, FaVideo, FaCertificate, FaHandHoldingUsd
+  FaFileImport, FaVideo, FaCertificate, FaHandHoldingUsd, FaMedal
 } from 'react-icons/fa';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
@@ -88,6 +88,13 @@ export default function DashboardLayout() {
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [drawerSearch, setDrawerSearch] = useState('');
+  const [expandedGroups, setExpandedGroups] = useState({
+    Daily: true,
+    'Campus Life': true,
+    'Career & Docs': true,
+    Explore: false
+  });
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifFilter, setNotifFilter] = useState('All');
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -401,30 +408,30 @@ export default function DashboardLayout() {
 
       case 'STUDENT':
         return [
-          { name: 'Student Dashboard', path: '/dashboard/student', icon: <FaChartBar /> },
-          { name: 'AI Lecture Notes & Cards', path: '/dashboard/lecture-ai', icon: <FaVideo /> },
-          { name: 'Alumni Network & Referrals', path: '/dashboard/alumni', icon: <FaHandHoldingUsd /> },
-          { name: 'LMS & Video Classes', path: '/dashboard/lms', icon: <FaBookOpen /> },
-          { name: 'Achievements & Badges', path: '/dashboard/gamification', icon: <FaTrophy /> },
-          { name: 'Campus Social Feed', path: '/dashboard/community', icon: <FaComments /> },
-          { name: 'Smart Mess & Tokens', path: '/dashboard/mess', icon: <FaUtensils /> },
-          { name: 'My Attendance', path: '/dashboard/attendance', icon: <FaCalendarCheck /> },
-          { name: 'Exams & Grades', path: '/dashboard/exams', icon: <FaFileAlt /> },
-          { name: 'Career Intelligence AI', path: '/dashboard/career-ai', icon: <FaBriefcase /> },
-          { name: 'Hackathons & Teams', path: '/dashboard/hackathons', icon: <FaTrophy /> },
-          { name: 'Mentorship Booking', path: '/dashboard/mentorship', icon: <FaUserFriends /> },
-          { name: 'Blockchain Vault', path: '/dashboard/vault', icon: <FaLock /> },
-          { name: 'Public Portfolio', path: '/dashboard/portfolio', icon: <FaAward /> },
-          { name: '3D Campus Map', path: '/dashboard/digital-twin', icon: <FaCubes /> },
-          { name: 'Smart Campus IoT', path: '/dashboard/iot', icon: <FaWifi /> },
-          { name: 'Sustainability Impact', path: '/dashboard/sustainability', icon: <FaLeaf /> },
-          { name: 'Maintenance Request', path: '/dashboard/maintenance', icon: <FaWrench /> },
-          { name: 'Privacy Center', path: '/dashboard/privacy', icon: <FaUserShield /> },
-          { name: 'My Fees & Payments', path: '/dashboard/finance', icon: <FaCreditCard /> },
-          { name: 'Library & Hostel', path: '/dashboard/library', icon: <FaBuilding /> },
-          { name: 'Health Clinic', path: '/dashboard/health', icon: <FaHeartbeat /> },
-          { name: 'AI Tutor & Voice', path: '/dashboard/ai', icon: <FaRobot /> },
-          { name: 'Live Chat', path: '/dashboard/chat', icon: <FaComments /> }
+          { name: 'Dashboard', path: '/dashboard/student', icon: <FaChartBar />, group: 'Daily' },
+          { name: 'Attendance', path: '/dashboard/attendance', icon: <FaCalendarCheck />, group: 'Daily' },
+          { name: 'Exams & Grades', path: '/dashboard/exams', icon: <FaFileAlt />, group: 'Daily' },
+          { name: 'Courses & LMS', path: '/dashboard/lms', icon: <FaBookOpen />, group: 'Daily' },
+          { name: 'Notes & Flashcards', path: '/dashboard/lecture-ai', icon: <FaVideo />, group: 'Daily' },
+          { name: 'Smart Mess', path: '/dashboard/mess', icon: <FaUtensils />, group: 'Campus Life' },
+          { name: 'Campus Social', path: '/dashboard/community', icon: <FaComments />, group: 'Campus Life' },
+          { name: 'Hackathons', path: '/dashboard/hackathons', icon: <FaTrophy />, group: 'Campus Life' },
+          { name: 'Achievements', path: '/dashboard/gamification', icon: <FaMedal />, group: 'Campus Life' },
+          { name: 'Library & Hostel', path: '/dashboard/library', icon: <FaBuilding />, group: 'Campus Life' },
+          { name: 'Health Clinic', path: '/dashboard/health', icon: <FaHeartbeat />, group: 'Campus Life' },
+          { name: 'Maintenance', path: '/dashboard/maintenance', icon: <FaWrench />, group: 'Campus Life' },
+          { name: 'Fees & Payments', path: '/dashboard/finance', icon: <FaCreditCard />, group: 'Career & Docs' },
+          { name: 'Careers', path: '/dashboard/career-ai', icon: <FaBriefcase />, group: 'Career & Docs' },
+          { name: 'Mentorship', path: '/dashboard/mentorship', icon: <FaUserFriends />, group: 'Career & Docs' },
+          { name: 'Alumni Network', path: '/dashboard/alumni', icon: <FaHandHoldingUsd />, group: 'Career & Docs' },
+          { name: 'Public Portfolio', path: '/dashboard/portfolio', icon: <FaAward />, group: 'Career & Docs' },
+          { name: 'Document Vault', path: '/dashboard/vault', icon: <FaLock />, group: 'Career & Docs' },
+          { name: 'AI Tutor', path: '/dashboard/ai', icon: <FaRobot />, group: 'Explore' },
+          { name: 'Live Chat', path: '/dashboard/chat', icon: <FaComments />, group: 'Explore' },
+          { name: '3D Campus Map', path: '/dashboard/digital-twin', icon: <FaCubes />, group: 'Explore' },
+          { name: 'Campus IoT', path: '/dashboard/iot', icon: <FaWifi />, group: 'Explore' },
+          { name: 'Sustainability', path: '/dashboard/sustainability', icon: <FaLeaf />, group: 'Explore' },
+          { name: 'Privacy Center', path: '/dashboard/privacy', icon: <FaUserShield />, group: 'Explore' }
         ];
 
       case 'PARENT':
@@ -489,9 +496,40 @@ export default function DashboardLayout() {
 
   const menuItems = getSidebarMenu();
   const activePath = location.pathname;
+  const userInitials = `${user?.firstName?.[0] || 'U'}${user?.lastName?.[0] || ''}`.toUpperCase() || 'US';
+
+  const normalizedDrawerQuery = drawerSearch.trim().toLowerCase();
+  const filteredDrawerItems = normalizedDrawerQuery
+    ? menuItems.filter((item) => item.name.toLowerCase().includes(normalizedDrawerQuery))
+    : menuItems;
+
+  const groupedDrawerSections = (() => {
+    const hasGroups = filteredDrawerItems.some((item) => Boolean(item.group));
+    if (!hasGroups) {
+      return [{ name: `Modules (${filteredDrawerItems.length})`, items: filteredDrawerItems }];
+    }
+    const order = ['Daily', 'Campus Life', 'Career & Docs', 'Explore'];
+    const map = new Map();
+    for (const item of filteredDrawerItems) {
+      const key = item.group || 'More';
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(item);
+    }
+    return [...map.entries()]
+      .sort(([a], [b]) => {
+        const ai = order.indexOf(a);
+        const bi = order.indexOf(b);
+        return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+      })
+      .map(([name, items]) => ({ name, items }));
+  })();
+
+  const toggleDrawerGroup = (groupName) => {
+    setExpandedGroups((prev) => ({ ...prev, [groupName]: !prev[groupName] }));
+  };
 
   return (
-    <div className={`min-h-screen flex ${theme === 'dark' ? 'bg-[#090d16] text-slate-100' : 'bg-slate-50 text-slate-900'} transition-all duration-300`}>
+    <div className={`min-h-screen w-full overflow-x-hidden flex ${theme === 'dark' ? 'bg-[#090d16] text-slate-100' : 'bg-slate-50 text-slate-900'} transition-all duration-300`}>
 
       {/* ─── DESKTOP SIDEBAR ─── */}
       <motion.aside 
@@ -505,6 +543,7 @@ export default function DashboardLayout() {
           </Link>
           <button 
             onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
             className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
             {sidebarOpen ? <FaChevronLeft size={12} /> : <FaChevronRight size={12} />}
@@ -585,126 +624,141 @@ export default function DashboardLayout() {
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-              className="relative w-80 max-w-[85vw] h-full bg-[#111827] border-r border-slate-800 flex flex-col z-10 shadow-2xl overflow-y-auto"
+              transition={{ type: 'spring', damping: 26, stiffness: 240 }}
+              aria-label="Mobile Navigation"
+              className="relative w-80 max-w-[86vw] h-[100dvh] bg-[#111827] border-r border-slate-800 flex flex-col z-10 shadow-2xl"
             >
-              <div className="p-4 flex items-center justify-between border-b border-slate-800">
+              {/* Fixed Drawer Header */}
+              <div className="shrink-0 p-4 flex items-center justify-between border-b border-slate-800">
                 <Link to="/" className="flex items-center gap-3" onClick={() => setMobileDrawerOpen(false)}>
-                  <EduVerseLogo3D size="md" showText={true} />
+                  <EduVerseLogo3D size="sm" showText={true} interactive={false} />
                 </Link>
                 <button
+                  type="button"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="p-2 rounded-xl text-slate-400 hover:text-white bg-slate-800/80"
+                  aria-label="Close navigation menu"
+                  className="w-9 h-9 flex items-center justify-center rounded-xl text-slate-400 hover:text-white bg-slate-800/80 transition"
                 >
-                  <FaTimes size={16} />
+                  <FaTimes size={15} />
                 </button>
               </div>
 
-              <div className="p-3 flex flex-col gap-1 flex-1">
-                <span className="text-xxs font-bold text-slate-500 uppercase tracking-wider px-2 py-1">
-                  Active Modules ({menuItems.length})
-                </span>
-                {menuItems.map((item) => {
-                  const isActive = activePath === item.path;
-                  return (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      onClick={(e) => {
-                        setMobileDrawerOpen(false);
-                        if (item.path === '/dashboard/voice-vision') {
-                          e.preventDefault();
-                          openVoiceAssistant();
-                        }
-                      }}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-xs transition ${
-                        isActive
-                          ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                          : 'text-slate-300 hover:bg-slate-800/70'
-                      }`}
-                    >
-                      <span className="text-base">{item.icon}</span>
-                      <span className="truncate">{item.name}</span>
-                    </Link>
-                  );
-                })}
+              {/* Quick Filter Search */}
+              <div className="shrink-0 px-3 pt-3 pb-2">
+                <div className="relative">
+                  <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none" />
+                  <input
+                    type="search"
+                    value={drawerSearch}
+                    onChange={(e) => setDrawerSearch(e.target.value)}
+                    placeholder="Find a page…"
+                    aria-label="Filter navigation pages"
+                    className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  />
+                </div>
               </div>
 
-              {/* ─── MOBILE DRAWER QUICK TOOLS & CONTROLS ─── */}
-              <div className="p-3 border-t border-slate-800 flex flex-col gap-2 bg-slate-900/60">
-                <span className="text-xxs font-bold text-slate-400 uppercase tracking-wider px-1">
-                  Quick Tools
-                </span>
-                <div className="grid grid-cols-2 gap-2 text-xxs font-bold">
-                  {/* Language Selector */}
-                  <div className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-200">
-                    <FaGlobe className="text-slate-400 shrink-0" />
-                    <select
-                      value={currentLang}
-                      onChange={e => changeLanguage(e.target.value)}
-                      className="bg-transparent border-none text-xxs font-bold text-slate-200 focus:outline-none w-full cursor-pointer truncate"
-                    >
-                      {languages.map(l => (
-                        <option key={l.code} value={l.code} className="bg-[#111827] text-white">
-                          {l.flag} {l.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+              {/* Scrollable Grouped Navigation (Clean Hidden Scrollbar) */}
+              <div className="flex-1 overflow-y-auto no-scrollbar px-3 pb-3 flex flex-col gap-3">
+                {groupedDrawerSections.length === 0 ? (
+                  <p className="text-center text-xs text-slate-500 py-6">No matching pages found.</p>
+                ) : (
+                  groupedDrawerSections.map((section) => {
+                    const isCollapsible = section.name === 'Explore' && !normalizedDrawerQuery;
+                    const containsActive = section.items.some((i) => i.path === activePath);
+                    const isOpen = !isCollapsible || expandedGroups[section.name] || containsActive;
 
-                  {/* Accessibility Toggle */}
-                  <button
-                    onClick={() => { setMobileDrawerOpen(false); setShowA11yModal(true); }}
-                    className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-200 hover:text-white"
-                  >
-                    <FaUniversalAccess className={highContrast || largeText ? 'text-teal-400' : 'text-slate-400'} />
-                    <span className="truncate">Accessibility</span>
-                  </button>
+                    return (
+                      <div key={section.name} className="flex flex-col gap-1">
+                        <button
+                          type="button"
+                          onClick={() => isCollapsible && toggleDrawerGroup(section.name)}
+                          className={`flex items-center justify-between px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 ${isCollapsible ? 'hover:text-slate-200 cursor-pointer' : 'cursor-default'}`}
+                        >
+                          <span>{section.name}</span>
+                          {isCollapsible && (
+                            <FaChevronDown
+                              size={10}
+                              className={`transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                            />
+                          )}
+                        </button>
+                        {isOpen && section.items.map((item) => {
+                          const isActive = activePath === item.path;
+                          return (
+                            <Link
+                              key={item.path}
+                              to={item.path}
+                              onClick={(e) => {
+                                setMobileDrawerOpen(false);
+                                setDrawerSearch('');
+                                if (item.path === '/dashboard/voice-vision') {
+                                  e.preventDefault();
+                                  openVoiceAssistant();
+                                }
+                              }}
+                              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-xs transition ${
+                                isActive
+                                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25'
+                                  : 'text-slate-300 hover:bg-slate-800/70'
+                              }`}
+                            >
+                              <span className="text-sm w-4 flex justify-center shrink-0">{item.icon}</span>
+                              <span className="truncate">{item.name}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    );
+                  })
+                )}
 
-                  {/* Voice ERP Assistant */}
-                  <button
-                    onClick={() => { setMobileDrawerOpen(false); openVoiceAssistant(); }}
-                    className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl border transition ${
-                      isVoiceListening
-                        ? 'bg-rose-500/20 border-rose-500/40 text-rose-300 animate-pulse'
-                        : 'bg-pink-500/10 border-pink-500/30 text-pink-300'
-                    }`}
-                  >
-                    <FaMicrophone className="text-pink-400 shrink-0" />
-                    <span className="truncate">Voice ERP</span>
-                  </button>
-
-                  {/* Theme Switcher */}
-                  <button
-                    onClick={toggleTheme}
-                    className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-200 hover:text-white"
-                  >
-                    {theme === 'dark' ? <FaSun className="text-yellow-400" /> : <FaMoon className="text-indigo-400" />}
-                    <span className="truncate">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
-                  </button>
-
-                  {/* Privacy & Cookie Preferences */}
+                {/* Compact Quick Settings Row */}
+                <div className="pt-2 mt-1 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-xs font-semibold">
                   <button
                     type="button"
-                    onClick={() => { 
-                      setMobileDrawerOpen(false); 
-                      const fn = openCookieConsentModal || openPreferences;
-                      if (typeof fn === 'function') fn();
-                    }}
-                    className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-200 hover:text-white col-span-2 justify-center cursor-pointer"
+                    onClick={() => { setMobileDrawerOpen(false); setShowA11yModal(true); }}
+                    className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/70 border border-slate-700/60 text-slate-200"
                   >
-                    <FaShieldAlt className="text-indigo-400 shrink-0" />
-                    <span className="truncate">Privacy & Cookie Preferences</span>
+                    <FaUniversalAccess className={highContrast || largeText ? 'text-teal-400' : 'text-slate-400'} />
+                    <span>Display</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/70 border border-slate-700/60 text-slate-200"
+                  >
+                    {theme === 'dark' ? <FaSun className="text-yellow-400" /> : <FaMoon className="text-indigo-400" />}
+                    <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 border-t border-slate-800">
-                <button
-                  onClick={() => { setMobileDrawerOpen(false); handleSignOut(); }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 text-xs font-bold"
+              {/* Pinned User Footer */}
+              <div className="shrink-0 p-3 border-t border-slate-800 bg-slate-900/80 flex items-center justify-between gap-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+                <Link
+                  to="/dashboard/profile"
+                  onClick={() => setMobileDrawerOpen(false)}
+                  className="flex items-center gap-2.5 min-w-0 flex-1"
                 >
-                  <FaSignOutAlt /> Sign Out
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-bold text-white text-xs shrink-0">
+                    {userInitials}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-white truncate">
+                      {`${user?.firstName || ''} ${user?.lastName || ''}`.trim().replace(/\b\w/g, (c) => c.toUpperCase()) || 'User'}
+                    </p>
+                    <p className="text-[11px] text-slate-400 truncate">Profile & Settings</p>
+                  </div>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => { setMobileDrawerOpen(false); handleSignOut(); }}
+                  aria-label="Sign out"
+                  title="Sign out"
+                  className="w-9 h-9 flex items-center justify-center rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition shrink-0"
+                >
+                  <FaSignOutAlt size={13} />
                 </button>
               </div>
             </motion.aside>
@@ -743,6 +797,7 @@ export default function DashboardLayout() {
 
             <button
               onClick={() => setShowGlobalSearch(true)}
+              aria-label="Search"
               className="sm:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900/50 text-slate-400 hover:text-white transition shrink-0"
               title="Search"
             >
@@ -958,6 +1013,7 @@ export default function DashboardLayout() {
             {/* Theme toggle */}
             <button 
               onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition"
               title="Toggle Theme"
             >
@@ -968,6 +1024,7 @@ export default function DashboardLayout() {
             <div className="relative">
               <button 
                 onClick={() => { setShowNotifications(!showNotifications); setShowProfileMenu(false); }}
+                aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
                 className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 relative transition"
                 title="Notifications"
               >
@@ -1071,10 +1128,11 @@ export default function DashboardLayout() {
             <div className="relative">
               <button 
                 onClick={() => { setShowProfileMenu(!showProfileMenu); setShowNotifications(false); }}
+                aria-label="Open profile menu"
                 className="flex items-center gap-1.5 hover:opacity-85 transition"
               >
                 <div className="w-8 sm:w-9 h-8 sm:h-9 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-bold text-white text-xs shadow-md">
-                  {(user.firstName?.[0] || 'U')}{(user.lastName?.[0] || 'S')}
+                  {userInitials}
                 </div>
               </button>
 

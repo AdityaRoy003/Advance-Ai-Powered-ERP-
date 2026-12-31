@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
 
 // Context Providers
@@ -150,6 +151,7 @@ const DynamicDashboardRedirect = () => {
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <ThemeProvider>
       <AuthProvider>
         <CookieConsentProvider>
@@ -460,6 +462,7 @@ function App() {
         </CookieConsentProvider>
       </AuthProvider>
     </ThemeProvider>
+    </MotionConfig>
   );
 }
 

@@ -47,7 +47,7 @@ export default function AIAssistantWidget() {
   };
 
   return (
-    <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-6 right-3.5 sm:right-6 z-40 flex flex-col items-end gap-3 font-semibold text-xs">
+    <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3 font-semibold text-xs">
       
       {/* Chat Window Panel */}
       <AnimatePresence>
@@ -65,7 +65,8 @@ export default function AIAssistantWidget() {
               </span>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="text-slate-400 hover:text-slate-200"
+                aria-label="Close AI Copilot"
+                className="text-slate-400 hover:text-slate-200 p-1"
               >
                 <FaTimes />
               </button>
@@ -119,7 +120,7 @@ export default function AIAssistantWidget() {
                 onChange={(e) => setPrompt(e.target.value)}
                 className="flex-1 p-2 rounded-xl border border-slate-800 bg-slate-950 focus:outline-none focus:border-indigo-500 text-xxs font-semibold text-white"
               />
-              <button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white p-2.5 rounded-xl transition">
+              <button type="submit" aria-label="Send message" className="bg-indigo-600 hover:bg-indigo-700 text-white p-2.5 rounded-xl transition">
                 <FaPaperPlane size={10} />
               </button>
             </form>
@@ -135,6 +136,7 @@ export default function AIAssistantWidget() {
         onClick={() => setIsOpen(!isOpen)}
         className="w-12 h-12 sm:w-13 sm:h-13 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white rounded-full flex items-center justify-center shadow-lg shadow-indigo-600/25 border border-white/20 hover:shadow-indigo-600/40 transition cursor-pointer select-none"
         title="Ask ERP AI Copilot"
+        aria-label="Ask ERP AI Copilot"
       >
         <FaRobot size={18} className="sm:text-[20px]" />
       </motion.button>

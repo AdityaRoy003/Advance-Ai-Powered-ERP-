@@ -48,6 +48,27 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  /* Clear keyboard focus rings (WCAG 2.4.7) */
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+}
+
+/* Hide scrollbars cleanly for mobile drawers & horizontal tab strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle right-edge fade hint for horizontally scrollable mobile tabs */
+.scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, black 0%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, black 0%, black 90%, transparent 100%);
 }
 
 /* Custom Utilities for Premium Glow/Animations */
