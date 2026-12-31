@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'react-hot-toast';
-import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
-import { UsersAPI, CoursesAPI, TimetableAPI } from '../../services/api';
+import apiClient, { UsersAPI, CoursesAPI, TimetableAPI } from '../../services/api';
 import { 
   FaUserCheck, FaBookOpen, FaUserGraduate, FaRobot, 
   FaCheckCircle, FaTimesCircle, FaPlusCircle, FaChalkboardTeacher, 
@@ -209,7 +208,7 @@ export default function TeacherDashboard() {
 
     try {
       if (toolName === 'question_paper') {
-        const res = await axios.post('http://localhost:5000/api/v1/ai/question-paper', {
+        const res = await apiClient.post('/ai/question-paper', {
           subject: aiSubjectInput,
           topic: aiTopicInput,
           difficulty: aiDifficulty

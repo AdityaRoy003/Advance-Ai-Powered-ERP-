@@ -8,6 +8,7 @@ import EduVerseEmblem from '../common/EduVerseEmblem';
 import AboutAppModal from '../support/AboutAppModal';
 import { useCookieConsent } from '../../context/CookieConsentContext';
 import { useSupportModals } from '../../context/SupportModalContext';
+import { API_BASE_URL, API_ORIGIN } from '../../services/api';
 
 export default function DashboardFooter() {
   const currentYear = new Date().getFullYear();
@@ -30,7 +31,7 @@ export default function DashboardFooter() {
     const measureHealth = async () => {
       const startTime = performance.now();
       try {
-        const res = await fetch('/health', { 
+        const res = await fetch(`${API_ORIGIN}/health`, { 
           method: 'GET',
           cache: 'no-store',
           headers: { 'Accept': 'application/json' }
@@ -55,7 +56,7 @@ export default function DashboardFooter() {
       } catch {
         try {
           const altStart = performance.now();
-          const altRes = await fetch('http://localhost:5000/api/v1/health', {
+          const altRes = await fetch(`${API_BASE_URL}/health`, {
             method: 'GET',
             cache: 'no-store'
           });

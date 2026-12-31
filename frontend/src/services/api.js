@@ -1,10 +1,15 @@
 import axios from 'axios';
 
-let rawApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
-if (rawApiUrl.endsWith('/api')) {
-  rawApiUrl = rawApiUrl + '/v1';
-}
-const API_BASE_URL = rawApiUrl;
+const normalizeApiBaseUrl = (url) => {
+  const cleaned = (url || '').trim().replace(/\/+$/, '');
+  if (!cleaned) return 'http://localhost:5000/api/v1';
+  if (cleaned.endsWith('/api/v1')) return cleaned;
+  if (cleaned.endsWith('/api')) return `${cleaned}/v1`;
+  return `${cleaned}/api/v1`;
+};
+
+export const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
+export const API_ORIGIN = API_BASE_URL.replace(/\/api\/v1$/, '');
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

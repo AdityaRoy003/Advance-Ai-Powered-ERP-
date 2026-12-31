@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../services/api';
 
 const AuthContext = createContext();
 
-const API_URL = 'http://localhost:5000/api/v1';
+const API_URL = API_BASE_URL;
 
 // Predefined demo credential accounts — each email maps to a full user profile
 const demoAccounts = {
@@ -139,7 +140,7 @@ export const AuthProvider = ({ children }) => {
     setError(null);
     try {
       // Attempt real backend login
-      const response = await axios.post(`${API_URL}/auth/login`, { email, password });
+      const response = await axios.post(`${API_URL}/auth/login`, { email, password }, { withCredentials: true });
       const { user: backendUser, tokens } = response.data.data;
       const actualRole = backendUser.role || (email.toLowerCase() === 'superadmin@eduverse.com' ? 'SUPER_ADMIN' : 'EMPLOYEE');
       const originalRole = backendUser.originalRole || (email.toLowerCase() === 'superadmin@eduverse.com' ? 'SUPER_ADMIN' : actualRole);
@@ -177,7 +178,7 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.post(`${API_URL}/auth/register`, { firstName, lastName, email, password, role });
+      const response = await axios.post(`${API_URL}/auth/register`, { firstName, lastName, email, password, role }, { withCredentials: true });
       const { user: backendUser, tokens } = response.data.data;
 
       const userData = {

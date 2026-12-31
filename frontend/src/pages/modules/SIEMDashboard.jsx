@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { toast } from 'react-hot-toast';
-import axios from 'axios';
 import { FaShieldAlt, FaTerminal, FaFileMedicalAlt, FaServer } from 'react-icons/fa';
-import { CybersecurityAPI } from '../../services/api';
+import apiClient, { CybersecurityAPI } from '../../services/api';
 
 export default function SIEMDashboard() {
   const [logs, setLogs] = useState([]);
@@ -43,7 +42,7 @@ export default function SIEMDashboard() {
     setScanning(true);
     setScanResult(null);
     try {
-      const res = await axios.post('http://localhost:5000/api/v1/cybersecurity/scan-file', { fileName: scanFile });
+      const res = await apiClient.post('/cybersecurity/scan-file', { fileName: scanFile });
       setTimeout(() => {
         setScanResult(res.data.data);
         setScanning(false);

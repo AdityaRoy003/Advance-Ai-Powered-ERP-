@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { toast } from 'react-hot-toast';
-import { NotificationsAPI } from '../services/api';
+import { NotificationsAPI, API_ORIGIN } from '../services/api';
 
 const defaultSocketState = {
   socketConnected: false,
@@ -47,6 +47,11 @@ export const SocketProvider = ({ children }) => {
         } catch {}
       }
 
+      if (!userId) {
+        setNotifications([]);
+        return;
+      }
+
       const res = await NotificationsAPI.getAll({ userId, role });
       if (Array.isArray(res)) {
         setNotifications(res);
@@ -62,7 +67,7 @@ export const SocketProvider = ({ children }) => {
     fetchLiveNotifications();
 
     // Connect to backend Socket.IO
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+    const socketUrl = import.meta.env.VITE_SOCKET_URL || API_ORIGIN;
     socketRef.current = io(socketUrl, {
       transports: ['polling', 'websocket'],
       autoConnect: true,

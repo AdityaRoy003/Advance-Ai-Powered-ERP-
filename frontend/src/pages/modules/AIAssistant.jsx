@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { toast } from 'react-hot-toast';
-import axios from 'axios';
+import apiClient from '../../services/api';
 import { 
   FaRobot, FaCalendarAlt, FaFileCode, FaBrain, 
   FaSearch, FaChevronRight, FaPlus, FaVolumeUp 
@@ -41,7 +41,7 @@ export default function AIAssistant() {
     setChatLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/v1/ai/chatbot', { prompt: chatPrompt });
+      const res = await apiClient.post('/ai/chatbot', { prompt: chatPrompt });
       const data = res.data.data;
       setChatLogs((prev) => [...prev, { sender: 'AI Agent', text: data.answer }]);
     } catch (err) {
@@ -61,7 +61,7 @@ export default function AIAssistant() {
     setTimetableLoading(true);
     setTimetableOutput(null);
     try {
-      const res = await axios.post('http://localhost:5000/api/v1/ai/timetable', { department: dept });
+      const res = await apiClient.post('/ai/timetable', { department: dept });
       setTimetableOutput(res.data.data);
     } catch (err) {
       console.warn('AI Timetable failed. Mocking output.');
@@ -85,7 +85,7 @@ export default function AIAssistant() {
     setResumeResult(null);
     setTimeout(async () => {
       try {
-        const res = await axios.post('http://localhost:5000/api/v1/ai/resume');
+        const res = await apiClient.post('/ai/resume');
         setResumeResult(res.data.data);
       } catch (err) {
         setResumeResult({
@@ -104,7 +104,7 @@ export default function AIAssistant() {
   const handleTriggerPrediction = async () => {
     setLoadingPredict(true);
     try {
-      const res = await axios.get('http://localhost:5000/api/v1/ai/predictions');
+      const res = await apiClient.get('/ai/predictions');
       setDropoutRisk(res.data.data);
     } catch (err) {
       setTimeout(() => {
