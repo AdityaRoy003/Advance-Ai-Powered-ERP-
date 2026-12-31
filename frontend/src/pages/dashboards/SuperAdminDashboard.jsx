@@ -1025,7 +1025,8 @@ export default function SuperAdminDashboard() {
               <div className="flex gap-3">
                 <button 
                   onClick={() => {
-                    const text = `EduVerse ERP Login Credentials\nEmail: ${generatedCreds.email}\nPassword: ${generatedCreds.password}\nRole: ${generatedCreds.role}\nDepartment: ${generatedCreds.department}\nLogin URL: http://localhost:5173/login`;
+                    const loginUrl = `${window.location.origin}/login`;
+                    const text = `EduVerse ERP Login Credentials\nEmail: ${generatedCreds.email}\nPassword: ${generatedCreds.password}\nRole: ${generatedCreds.role}\nDepartment: ${generatedCreds.department}\nLogin URL: ${loginUrl}`;
                     navigator.clipboard.writeText(text);
                     toast.success('Credentials copied to clipboard!');
                   }}

@@ -76,7 +76,7 @@ export default function BlockchainDocumentVault() {
   };
 
   return (
-    <div className="p-6 space-y-6 min-h-screen bg-[#070b14] text-white">
+    <div className="p-3 sm:p-5 lg:p-6 space-y-5 sm:space-y-6 rounded-2xl bg-[#070b14] text-white w-full min-w-0">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>

@@ -17,7 +17,7 @@ import {
   FaMapMarkerAlt, FaExclamationTriangle, FaSatellite, FaMicrochip,
   FaHospital, FaTree, FaBolt, FaWater, FaTrafficLight, FaDesktop,
   FaLaptop, FaTabletAlt, FaEye, FaEyeSlash, FaBookmark, FaBug,
-  FaPaperPlane, FaComments, FaFilter
+  FaPaperPlane, FaComments, FaFilter, FaTimes
 } from 'react-icons/fa';
 
 // FaSliders is not in react-icons/fa, use FaSlidersH as alias
@@ -1472,6 +1472,7 @@ export default function UserProfile() {
                       </div>
                       <button
                         onClick={() => setSelectedIssueModal(null)}
+                        aria-label="Close issue details"
                         className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white"
                       >
                         <FaTimes />

@@ -367,8 +367,8 @@ export default function InstitutionalBilling({ institutionId = null }) {
           <span>Billing History & GST Invoices</span>
         </h2>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]/70">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]/70">
+          <table className="w-full min-w-[600px] text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 text-slate-400 uppercase font-mono text-xxs">
               <tr>
                 <th className="p-4">Invoice Reference</th>

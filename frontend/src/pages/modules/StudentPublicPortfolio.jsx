@@ -68,7 +68,7 @@ export default function StudentPublicPortfolio() {
   };
 
   return (
-    <div className="p-6 space-y-6 min-h-screen bg-[#070b14] text-white max-w-5xl mx-auto">
+    <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 min-h-screen bg-[#070b14] text-white max-w-5xl mx-auto">
       {/* Recruiter Share Banner */}
       <div className="p-5 rounded-3xl bg-gradient-to-r from-indigo-950/60 to-purple-950/60 border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

@@ -449,7 +449,7 @@ export default function InstitutionManagement() {
   const totalUsers = institutions.reduce((s, i) => s + (i.userCount || 0), 0);
 
   return (
-    <div className="p-6 space-y-6 min-h-screen bg-[#060d18] text-white">
+    <div className="p-3 sm:p-5 lg:p-6 space-y-5 sm:space-y-6 rounded-2xl bg-[#060d18] text-white w-full min-w-0">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
