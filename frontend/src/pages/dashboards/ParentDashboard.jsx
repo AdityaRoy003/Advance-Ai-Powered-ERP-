@@ -360,7 +360,7 @@ export default function ParentDashboard() {
 
           {/* ─── TAB: AI ASSISTANT ─── */}
           {activeTab === 'ai_assistant' && (
-            <div className="p-8 rounded-3xl border border-teal-700/40 bg-[#111827]/60 flex flex-col gap-6 max-w-2xl">
+            <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-teal-700/40 bg-[#111827]/60 flex flex-col gap-6 max-w-2xl">
               <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaRobot className="text-teal-400" /> AI Parent Copilot</h2>
               <p className="text-slate-400 text-xs">Ask questions regarding {selectedChild?.name}'s attendance, fees, or academics.</p>
               <form onSubmit={handleAskAI} className="flex flex-col gap-3">

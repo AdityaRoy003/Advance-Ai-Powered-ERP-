@@ -198,7 +198,7 @@ export default function InstitutionOnboarding() {
         </div>
 
         {/* Dynamic Step Content */}
-        <div className="p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white/80 dark:bg-[#0f172a]/80 backdrop-blur-xl shadow-2xl">
+        <div className="p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white/80 dark:bg-[#0f172a]/80 backdrop-blur-xl shadow-2xl">
           <AnimatePresence mode="wait">
             {/* ─── STEP 1: CAMPUS IDENTITY ─── */}
             {step === 1 && (

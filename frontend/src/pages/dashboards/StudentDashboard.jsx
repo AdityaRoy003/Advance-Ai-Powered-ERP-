@@ -572,7 +572,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 2: PROFILE ─── */}
       {activeTab === 'profile' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-3xl">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-3xl">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaUser className="text-indigo-400" /> Student Profile Data</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -609,7 +609,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 3: COURSES ─── */}
       {activeTab === 'courses' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <div className="flex justify-between items-center">
             <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaBookOpen className="text-indigo-400" /> Registered Course Catalog</h2>
             <span className="text-xs font-mono text-indigo-400 font-bold">{courses.length} Courses Enrolled</span>
@@ -669,7 +669,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 5: ASSIGNMENTS ─── */}
       {activeTab === 'assignments' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <div className="flex justify-between items-center">
             <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaClipboardList className="text-purple-400" /> Course Assignments & Tasks</h2>
           </div>
@@ -739,7 +739,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 6: EXAMS ─── */}
       {activeTab === 'exams' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaFileSignature className="text-indigo-400" /> Examination Schedule</h2>
           {examsList.length === 0 ? (
             <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl text-slate-500">
@@ -761,7 +761,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 7: RESULTS ─── */}
       {activeTab === 'results' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <div className="flex justify-between items-center">
             <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaTrophy className="text-amber-400" /> Transcript & Grade Cards</h2>
             <button 
@@ -813,7 +813,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 8: TIMETABLE ─── */}
       {activeTab === 'timetable' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaCalendarAlt className="text-indigo-400" /> Weekly Class Schedule</h2>
           {schedule.length === 0 ? (
             <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl text-slate-500">No timetable slots scheduled.</div>
@@ -833,7 +833,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 9: STUDY MATERIAL ─── */}
       {activeTab === 'study_material' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaFileAlt className="text-teal-400" /> Notes & Course Materials</h2>
           {courses.length === 0 ? (
             <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl text-slate-500">
@@ -859,7 +859,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 10: LIBRARY ─── */}
       {activeTab === 'library' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaBook className="text-indigo-400" /> University Digital & Physical Library</h2>
           {libraryBooks.length === 0 ? (
             <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl text-slate-500">
@@ -881,7 +881,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 11: FEES ─── */}
       {activeTab === 'fees' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-xl">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-xl">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaCreditCard className="text-amber-400" /> Student Fee Account</h2>
           <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex justify-between items-center">
             <div>
@@ -908,7 +908,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 12: TRANSPORT ─── */}
       {activeTab === 'transport' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-xl">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-xl">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaBus className="text-emerald-400" /> Transit Route Assignment</h2>
           <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col gap-3">
             <span className="font-bold text-base text-white">{transportData?.busNumber || 'Bus Shuttle #12'}</span>
@@ -920,7 +920,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 13: HOSTEL ─── */}
       {activeTab === 'hostel' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-xl">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-xl">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaBuilding className="text-pink-400" /> Hostel Accommodation</h2>
           <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col gap-2">
             <span className="font-bold text-base text-white">{studentProfile?.hostelRoom || (hostelData ? `Block ${hostelData.block || 'B'} • Room ${hostelData.roomNumber}` : 'Residential Wing')}</span>
@@ -932,7 +932,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 14: LEAVE ─── */}
       {activeTab === 'leave' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-lg">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-lg">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaPlaneDeparture className="text-pink-400" /> Student Leave Request</h2>
           <form onSubmit={handleApplyLeave} className="flex flex-col gap-4">
             <div>
@@ -964,7 +964,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 15: ACHIEVEMENTS ─── */}
       {activeTab === 'achievements' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaMedal className="text-amber-400" /> Academic & Extracurricular Achievements</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col gap-2">
@@ -983,7 +983,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 16: CLUBS ─── */}
       {activeTab === 'clubs' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaUsers className="text-purple-400" /> Student Societies & Clubs</h2>
           {clubsList.length === 0 ? (
             <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl text-slate-500">
@@ -1015,7 +1015,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 17: EVENTS ─── */}
       {activeTab === 'events' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaCalendarCheck className="text-indigo-400" /> Campus Events & Hackathons</h2>
           {eventsList.length === 0 ? (
             <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl text-slate-500">
@@ -1041,7 +1041,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 18: PLACEMENT ─── */}
       {activeTab === 'placement' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaBriefcase className="text-emerald-400" /> Placement Drives & Career Opportunities</h2>
           {placementDrives.length === 0 ? (
             <div className="p-8 text-center text-slate-500 border border-dashed border-slate-800 rounded-2xl">
@@ -1068,7 +1068,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 19: CERTIFICATES ─── */}
       {activeTab === 'certificates' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaCertificate className="text-amber-400" /> Verified Credentials & Certificates</h2>
           {certificatesList.length === 0 ? (
             <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl text-slate-500">
@@ -1095,7 +1095,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 20: AI ASSISTANT ─── */}
       {activeTab === 'ai_assistant' && (
-        <div className="p-8 rounded-3xl border border-indigo-700/40 bg-[#111827]/60 flex flex-col gap-6 max-w-2xl">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-indigo-700/40 bg-[#111827]/60 flex flex-col gap-6 max-w-2xl">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaRobot className="text-indigo-400" /> Student AI Copilot</h2>
           <form onSubmit={handleAskAI} className="flex flex-col gap-3">
             <textarea 
@@ -1120,7 +1120,7 @@ export default function StudentDashboard() {
 
       {/* ─── TAB 21: SUPPORT ─── */}
       {activeTab === 'support' && (
-        <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-lg">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/60 flex flex-col gap-6 max-w-lg">
           <h2 className="text-xl font-bold text-white flex items-center gap-2"><FaHeadset className="text-emerald-400" /> Student Helpdesk & Support</h2>
           <form onSubmit={handleSupportSubmit} className="flex flex-col gap-4">
             <div>

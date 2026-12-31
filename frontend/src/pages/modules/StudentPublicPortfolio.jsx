@@ -123,7 +123,7 @@ EduVerse Decentralized Academic Protocol
       </div>
 
       {/* Hero Profile Card */}
-      <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col md:flex-row items-center md:items-start gap-6">
+      <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div className="w-28 h-28 rounded-3xl bg-gradient-to-tr from-indigo-600 to-purple-600 p-1 flex-shrink-0 shadow-2xl">
           <div className="w-full h-full rounded-2xl bg-slate-950 flex items-center justify-center text-3xl text-indigo-400 font-black">
             {student.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'ST'}

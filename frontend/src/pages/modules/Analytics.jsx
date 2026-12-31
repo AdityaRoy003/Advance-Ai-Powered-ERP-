@@ -87,7 +87,7 @@ export default function Analytics() {
       </div>
 
       {/* Chart Canvas Mockup representation */}
-      <div className="p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]/40 shadow-sm flex flex-col gap-6">
+      <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]/40 shadow-sm flex flex-col gap-6">
         <div>
           <h2 className="text-xl font-bold text-slate-100">{activeChart.title}</h2>
           <p className="text-slate-400 text-xxs mt-0.5">{activeChart.desc}</p>

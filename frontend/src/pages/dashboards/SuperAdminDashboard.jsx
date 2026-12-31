@@ -434,7 +434,7 @@ export default function SuperAdminDashboard() {
           </div>
 
           {/* Visual Multi-Tenant Tree Representation */}
-          <div className="p-8 rounded-3xl border border-slate-800 bg-[#111827]/40 shadow-xl flex flex-col gap-6">
+          <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/40 shadow-xl flex flex-col gap-6">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
               <FaSitemap className="text-indigo-400" /> Multi-Tenant Institutional Hierarchy Tree
             </h2>

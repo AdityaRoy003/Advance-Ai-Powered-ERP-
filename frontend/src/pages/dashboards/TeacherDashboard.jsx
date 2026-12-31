@@ -661,14 +661,14 @@ export default function TeacherDashboard() {
 
           {/* AI Result Card */}
           {generating && (
-            <div className="p-12 rounded-3xl border border-slate-800 bg-[#111827]/40 flex flex-col items-center justify-center gap-3">
+            <div className="p-6 sm:p-12 rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#111827]/40 flex flex-col items-center justify-center gap-3">
               <FaRobot className="text-4xl text-indigo-400 animate-bounce" />
               <span className="text-sm font-bold text-slate-200">AI Teaching Assistant is synthesizing structured output...</span>
             </div>
           )}
 
           {aiResult && !generating && (
-            <div className="p-8 rounded-3xl border border-indigo-500/40 bg-[#111827]/60 shadow-2xl flex flex-col gap-5">
+            <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-indigo-500/40 bg-[#111827]/60 shadow-2xl flex flex-col gap-5">
               <div className="flex justify-between items-center border-b border-slate-800 pb-3">
                 <span className="text-xs font-mono font-black text-indigo-400 uppercase tracking-wider">
                   AI Output: {aiResult.type}

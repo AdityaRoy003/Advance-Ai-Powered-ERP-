@@ -265,7 +265,7 @@ export default function AIAssistant() {
         {/* Resume Scan */}
         {activeTab === 'resume' && (
           <div className="flex flex-col items-center justify-center text-center gap-6 py-6 max-w-xl mx-auto">
-            <div className="border-2 border-dashed border-slate-800 bg-slate-950/40 p-8 rounded-3xl w-full flex flex-col items-center gap-4">
+            <div className="border-2 border-dashed border-slate-800 bg-slate-950/40 p-5 sm:p-8 rounded-2xl sm:rounded-3xl w-full flex flex-col items-center gap-4">
               <span className="text-xxs font-bold text-slate-500 uppercase tracking-widest block">PDF / DOCX Resume Analyzer</span>
               <button 
                 onClick={handleResumeScan}
