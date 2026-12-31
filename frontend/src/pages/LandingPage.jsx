@@ -6,7 +6,7 @@ import {
   FaRobot, FaUserShield, FaBrain, FaChartLine, FaBell,
   FaMoon, FaSun, FaArrowRight, FaCheck, FaLock, FaUsers,
   FaFileAlt, FaCalendarCheck, FaCode, FaGlobe, FaAngleDown,
-  FaLinkedin, FaGithub, FaTwitter, FaRegStar, FaStar
+  FaLinkedin, FaGithub, FaTwitter, FaRegStar, FaStar, FaBars, FaTimes
 } from 'react-icons/fa';
 import PublicFooter from '../components/layout/PublicFooter';
 import EduVerseLogo3D from '../components/common/EduVerseLogo3D';
@@ -173,6 +173,7 @@ export default function LandingPage() {
   const [aiResponse, setAiResponse] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
   const [landingBillingCycle, setLandingBillingCycle] = useState('monthly');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleAiDemo = (e) => {
     e.preventDefault();
@@ -194,13 +195,18 @@ export default function LandingPage() {
   };
 
   return (
-    <div className={`min-h-screen font-sans ${theme === 'dark' ? 'bg-[#090d16] text-slate-100' : 'bg-white text-slate-900'} transition-all duration-300`}>
+    <div className={`min-h-screen w-full overflow-x-hidden font-sans ${theme === 'dark' ? 'bg-[#090d16] text-slate-100' : 'bg-white text-slate-900'} transition-all duration-300`}>
       
       {/* STICKY NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-[#090d16]/70 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
-          <Link to="/" className="flex items-center gap-3" title="EduVerse AI ERP">
-            <EduVerseLogo3D size="md" showText={true} />
+      <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-[#090d16]/85 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+          <Link to="/" className="flex items-center shrink-0 min-w-0" title="EduVerse AI ERP">
+            <span className="sm:hidden">
+              <EduVerseLogo3D size="sm" showText={true} interactive={false} />
+            </span>
+            <span className="hidden sm:inline-flex">
+              <EduVerseLogo3D size="md" showText={true} />
+            </span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-500 dark:text-slate-400">
@@ -211,127 +217,197 @@ export default function LandingPage() {
           </nav>
 
           {/* Real-time Status Pill & Auth Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Real-time Platform Status Pill */}
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full text-xxs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-sm">
+            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full text-xxs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-sm whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>All Systems Operational (99.98% SLA)</span>
             </div>
 
-            <button onClick={toggleTheme} className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-indigo-500/40 transition">
-              {theme === 'dark' ? <FaSun className="text-yellow-400" /> : <FaMoon />}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-indigo-500/40 transition shrink-0"
+            >
+              {theme === 'dark' ? <FaSun className="text-yellow-400 text-sm" /> : <FaMoon className="text-sm" />}
             </button>
-            <Link to="/login" className="text-sm font-bold border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl hover:border-indigo-500/40 transition text-slate-600 dark:text-slate-300">
+            <Link
+              to="/login"
+              className="h-9 inline-flex items-center justify-center text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-800 px-3 sm:px-4 rounded-xl hover:border-indigo-500/40 transition text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0"
+            >
               Sign In
             </Link>
-            <Link to="/onboard" className="text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl shadow-lg shadow-indigo-600/20 transition flex items-center gap-1.5">
+            <Link
+              to="/onboard"
+              className="hidden sm:inline-flex h-9 text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-4 rounded-xl shadow-lg shadow-indigo-600/20 transition items-center gap-1.5 whitespace-nowrap shrink-0"
+            >
               <span>Start Free Trial</span> <FaArrowRight size={10} />
             </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500/40 transition shrink-0"
+            >
+              {mobileMenuOpen ? <FaTimes size={15} /> : <FaBars size={15} />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden overflow-hidden border-t border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-[#090d16]/95 backdrop-blur-xl"
+            >
+              <div className="px-4 py-4 flex flex-col gap-1.5">
+                {[
+                  { label: 'Features', href: '#features' },
+                  { label: 'AI Copilot Demo', href: '#demo' },
+                  { label: 'Pricing', href: '#pricing' },
+                  { label: 'FAQ', href: '#faq' }
+                ].map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <div className="pt-2.5 mt-1 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+                  <Link
+                    to="/onboard"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-bold text-center flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20"
+                  >
+                    <span>Start Free Trial</span> <FaArrowRight size={11} />
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold text-center"
+                  >
+                    Create Account
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+      <section className="relative min-h-[calc(100dvh-60px)] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-10 pb-14 sm:py-16 overflow-hidden">
         <FloatingOrbs />
 
         {/* Grid pattern overlay */}
         <div 
-          className="absolute inset-0 opacity-5" 
+          className="absolute inset-0 opacity-5 pointer-events-none" 
           style={{ backgroundImage: 'linear-gradient(#6366f1 1px, transparent 1px), linear-gradient(to right, #6366f1 1px, transparent 1px)', backgroundSize: '40px 40px' }} 
         />
 
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="relative z-10 max-w-5xl mx-auto"
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="relative z-10 w-full max-w-5xl mx-auto"
         >
           {/* Badge */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold mb-8"
+            transition={{ delay: 0.15 }}
+            className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-500 dark:text-indigo-300 text-[11px] sm:text-xs font-bold mb-6 sm:mb-8 max-w-full"
           >
-            <span className="w-2 h-2 bg-indigo-400 rounded-full animate-ping" />
-            Enterprise-grade ERP • Powered by AI • Built for Scale
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-indigo-400 rounded-full animate-pulse shrink-0" />
+            <span className="leading-snug">AI-Powered ERP • Built for Modern Campuses</span>
           </motion.div>
 
-          <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-none mb-6">
+          <h1 className="text-[2.1rem] sm:text-5xl md:text-7xl font-black tracking-tight leading-[1.08] mb-4 sm:mb-6">
             The <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Intelligent</span>
             <br />Enterprise ERP
           </h1>
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10 font-medium">
+          <p className="text-sm sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl sm:max-w-2xl mx-auto leading-relaxed mb-7 sm:mb-10 font-medium px-1">
             Unify HR, Finance, Attendance, and Operations in one AI-powered platform. 
             Built with role-based access, real-time alerts, and an intelligent copilot assistant.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mb-10 sm:mb-14 max-w-sm sm:max-w-none mx-auto">
             <button 
               onClick={() => navigate('/login')}
-              className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold px-8 py-4 rounded-2xl shadow-2xl shadow-indigo-600/30 hover:shadow-indigo-600/50 transition flex items-center gap-2"
+              className="w-full sm:w-auto justify-center bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 transition flex items-center gap-2 text-sm sm:text-base active:scale-[0.98]"
             >
-              Launch Dashboard <FaArrowRight />
+              Launch Dashboard <FaArrowRight size={13} />
             </button>
             <a 
               href="#demo"
-              className="border border-slate-200 dark:border-slate-800 hover:border-indigo-500/30 text-slate-600 dark:text-slate-300 font-bold px-8 py-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900/50 transition flex items-center gap-2"
+              className="w-full sm:w-auto justify-center border border-slate-300 dark:border-slate-700 hover:border-indigo-500/40 text-slate-700 dark:text-slate-200 font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900/60 transition flex items-center gap-2 text-sm sm:text-base active:scale-[0.98]"
             >
               See AI Demo <FaAngleDown />
             </a>
           </div>
 
           {/* Enterprise Trust & Compliance Badges */}
-          <div className="pt-6 pb-2 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xxs font-mono font-bold text-slate-500 dark:text-slate-400">
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <FaUserShield className="text-emerald-400 text-xs" /> SOC2 Type II Certified
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-14 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-400 max-w-md sm:max-w-none mx-auto">
+            <span className="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm whitespace-nowrap">
+              <FaUserShield className="text-emerald-400 text-xs shrink-0" /> SOC2 Type II
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <FaCheck className="text-indigo-400 text-xs" /> FERPA Compliant
+            <span className="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm whitespace-nowrap">
+              <FaCheck className="text-indigo-400 text-xs shrink-0" /> FERPA Ready
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <FaGlobe className="text-cyan-400 text-xs" /> GDPR Ready
+            <span className="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm whitespace-nowrap">
+              <FaGlobe className="text-cyan-400 text-xs shrink-0" /> GDPR Ready
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <FaLock className="text-amber-400 text-xs" /> ISO 27001 Security
+            <span className="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm whitespace-nowrap">
+              <FaLock className="text-amber-400 text-xs shrink-0" /> ISO 27001
             </span>
           </div>
 
           {/* Dashboard Preview Card */}
           <motion.div 
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="relative mx-auto max-w-3xl rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-indigo-900/20 bg-[#111827]"
+            transition={{ delay: 0.35, duration: 0.7 }}
+            className="relative mx-auto max-w-3xl rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-indigo-900/20 bg-[#111827]"
           >
             {/* Mock dashboard header bar */}
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-800 bg-[#0d1420]">
-              <div className="w-3 h-3 rounded-full bg-rose-500" />
-              <div className="w-3 h-3 rounded-full bg-amber-500" />
-              <div className="w-3 h-3 rounded-full bg-emerald-500" />
-              <span className="ml-4 text-slate-500 text-xs font-mono">eduverse-erp.app/dashboard/super_admin</span>
+            <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-800 bg-[#0d1420] min-w-0">
+              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-500 shrink-0" />
+              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500 shrink-0" />
+              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500 shrink-0" />
+              <span className="ml-2 sm:ml-4 text-slate-500 text-[10px] sm:text-xs font-mono truncate">eduverse-erp.app/dashboard/super_admin</span>
             </div>
 
             {/* Mock dashboard content */}
-            <div className="p-6 grid grid-cols-3 gap-4 text-left">
+            <div className="p-3.5 sm:p-6 grid grid-cols-3 gap-2 sm:gap-4 text-left">
               {[
-                { label: 'Total Users', val: '120', trend: '↑ 12%', color: 'text-indigo-400' },
-                { label: 'Departments', val: '12', trend: 'Synced', color: 'text-emerald-400' },
-                { label: 'Active Sessions', val: '98', trend: '↑ 8%', color: 'text-pink-400' }
+                { label: 'Users', fullLabel: 'Total Users', val: '120', trend: '↑ 12%', color: 'text-indigo-400' },
+                { label: 'Depts', fullLabel: 'Departments', val: '12', trend: 'Synced', color: 'text-emerald-400' },
+                { label: 'Active', fullLabel: 'Active Sessions', val: '98', trend: '↑ 8%', color: 'text-pink-400' }
               ].map((c, i) => (
-                <div key={i} className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
-                  <span className="text-xxs text-slate-500 font-bold uppercase tracking-widest block mb-1">{c.label}</span>
-                  <span className="text-2xl font-black text-white block">{c.val}</span>
-                  <span className={`text-xxs font-bold ${c.color}`}>{c.trend}</span>
+                <div key={i} className="bg-slate-900/60 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 min-w-0">
+                  <span className="text-[9px] sm:text-xxs text-slate-500 font-bold uppercase tracking-wider block mb-0.5 sm:mb-1 truncate">
+                    <span className="sm:hidden">{c.label}</span>
+                    <span className="hidden sm:inline">{c.fullLabel}</span>
+                  </span>
+                  <span className="text-lg sm:text-2xl font-black text-white block leading-tight">{c.val}</span>
+                  <span className={`text-[10px] sm:text-xxs font-bold ${c.color}`}>{c.trend}</span>
                 </div>
               ))}
             </div>
 
-            <div className="px-6 pb-6 grid grid-cols-2 gap-4">
+            <div className="px-3.5 sm:px-6 pb-4 sm:pb-6 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {/* Mock chart bars */}
-              <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
-                <span className="text-xxs text-slate-500 font-bold mb-3 block">Employee Growth</span>
+              <div className="bg-slate-900/60 border border-slate-800 rounded-xl sm:rounded-2xl p-3.5 sm:p-4">
+                <span className="text-xxs text-slate-500 font-bold mb-2.5 block text-left">Employee Growth</span>
                 <div className="flex items-end gap-1.5 h-12">
                   {[40, 55, 45, 70, 60, 85, 75, 95].map((h, i) => (
                     <div key={i} className="flex-1 bg-indigo-500 rounded-t opacity-80 hover:opacity-100 transition" style={{ height: `${h}%` }} />
@@ -339,7 +415,7 @@ export default function LandingPage() {
                 </div>
               </div>
               {/* Security badge */}
-              <div className="bg-slate-900/60 border border-rose-900/30 rounded-2xl p-4">
+              <div className="bg-slate-900/60 border border-rose-900/30 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 text-left">
                 <span className="text-xxs text-rose-400 font-bold mb-2 block">Security Alerts</span>
                 <div className="flex flex-col gap-1.5 text-xxs text-slate-500 font-mono">
                   <span className="text-rose-400">⚠ 5 Failed logins detected</span>
@@ -350,7 +426,7 @@ export default function LandingPage() {
             </div>
 
             {/* Gradient overlay at bottom */}
-            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#090d16] to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-[#090d16] to-transparent pointer-events-none" />
           </motion.div>
         </motion.div>
 
@@ -358,7 +434,7 @@ export default function LandingPage() {
         <motion.div 
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-8 flex flex-col items-center gap-2 text-slate-500"
+          className="hidden sm:flex absolute bottom-6 flex-col items-center gap-1.5 text-slate-500"
         >
           <span className="text-xs font-semibold">Scroll to explore</span>
           <FaAngleDown />
@@ -366,8 +442,8 @@ export default function LandingPage() {
       </section>
 
       {/* STATS COUNTER SECTION */}
-      <section className="py-20 border-y border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/20">
-        <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+      <section className="py-12 sm:py-20 border-y border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10 text-center">
           {statItems.map((item, i) => (
             <StatCounter key={i} end={item.end} label={item.label} suffix={item.suffix} />
           ))}
@@ -375,28 +451,28 @@ export default function LandingPage() {
       </section>
 
       {/* FEATURES GRID */}
-      <section id="features" className="py-24 px-6">
+      <section id="features" className="py-14 sm:py-24 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-indigo-400 font-bold text-sm uppercase tracking-widest">Enterprise Capabilities</span>
-            <h2 className="text-4xl md:text-5xl font-black mt-3 tracking-tight">Everything your organization needs</h2>
-            <p className="text-slate-400 mt-4 max-w-xl mx-auto leading-relaxed">
+          <div className="text-center mb-10 sm:mb-16">
+            <span className="text-indigo-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Enterprise Capabilities</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black mt-2.5 sm:mt-3 tracking-tight">Everything your organization needs</h2>
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-3 sm:mt-4 max-w-xl mx-auto leading-relaxed">
               From granular RBAC to AI-powered analysis — each feature is enterprise-hardened and production-ready.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {features.map((feat, i) => (
               <motion.div 
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
+                transition={{ delay: i * 0.05 }}
                 whileHover={{ scale: 1.02, y: -4 }}
-                className={`p-6 rounded-2xl border ${feat.bg} flex flex-col gap-4 cursor-default`}
+                className={`p-5 sm:p-6 rounded-2xl border ${feat.bg} flex flex-col gap-3 sm:gap-4 cursor-default`}
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${feat.bg} ${feat.color} border`}>
+                <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center ${feat.bg} ${feat.color} border`}>
                   {feat.icon}
                 </div>
                 <div>
@@ -410,39 +486,39 @@ export default function LandingPage() {
       </section>
 
       {/* AI DEMO SECTION */}
-      <section id="demo" className="py-24 px-6 bg-white/30 dark:bg-slate-900/20 border-y border-slate-200 dark:border-slate-800/60">
+      <section id="demo" className="py-14 sm:py-24 px-4 sm:px-6 bg-white/30 dark:bg-slate-900/20 border-y border-slate-200 dark:border-slate-800/60">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="text-pink-400 font-bold text-sm uppercase tracking-widest">AI Copilot Demo</span>
-            <h2 className="text-4xl md:text-5xl font-black mt-3 tracking-tight">Ask your ERP anything</h2>
-            <p className="text-slate-400 mt-4 max-w-xl mx-auto leading-relaxed">
+          <div className="text-center mb-10 sm:mb-14">
+            <span className="text-pink-400 font-bold text-xs sm:text-sm uppercase tracking-widest">AI Copilot Demo</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black mt-2.5 sm:mt-3 tracking-tight">Ask your ERP anything</h2>
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-3 sm:mt-4 max-w-xl mx-auto leading-relaxed">
               Try natural language queries on employee data, attendance records, payroll, and more.
             </p>
           </div>
 
-          <div className="bg-[#0d1420] border border-slate-800 rounded-3xl p-8 shadow-2xl">
+          <div className="bg-[#0d1420] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-2xl">
             {/* Suggestion chips */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
               {['Show low attendance employees', 'Payroll summary this month', 'Pending leave requests'].map((s, i) => (
                 <button 
                   key={i}
                   onClick={() => setAiQuery(s)}
-                  className="text-xs font-bold px-3 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition"
+                  className="text-[11px] sm:text-xs font-bold px-3 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20 transition text-left"
                 >
                   {s}
                 </button>
               ))}
             </div>
 
-            <form onSubmit={handleAiDemo} className="flex gap-3 mb-6">
+            <form onSubmit={handleAiDemo} className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 mb-4 sm:mb-6">
               <input
                 type="text"
                 value={aiQuery}
                 onChange={(e) => setAiQuery(e.target.value)}
-                placeholder='e.g. "Show employees with attendance below 80%"'
-                className="flex-1 px-4 py-3 rounded-xl border border-slate-800 bg-slate-950 text-white text-sm font-semibold placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition"
+                placeholder='e.g. "Show low attendance employees"'
+                className="flex-1 min-w-0 px-4 py-3 rounded-xl border border-slate-800 bg-slate-950 text-white text-sm font-semibold placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
               />
-              <button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg">
+              <button type="submit" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg shrink-0">
                 Query
               </button>
             </form>
@@ -474,11 +550,11 @@ export default function LandingPage() {
       </section>
 
       {/* DASHBOARD ROLE PREVIEWS */}
-      <section className="py-24 px-6">
+      <section className="py-14 sm:py-24 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="text-emerald-400 font-bold text-sm uppercase tracking-widest">Personalized Views</span>
-            <h2 className="text-4xl md:text-5xl font-black mt-3 tracking-tight">Different dashboards for every role</h2>
+          <div className="text-center mb-10 sm:mb-14">
+            <span className="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Personalized Views</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black mt-2.5 sm:mt-3 tracking-tight">Different dashboards for every role</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -538,31 +614,31 @@ export default function LandingPage() {
       </section>
 
       {/* PRICING SECTION */}
-      <section id="pricing" className="py-24 px-6 bg-white/30 dark:bg-slate-900/20 border-y border-slate-200 dark:border-slate-800/60">
+      <section id="pricing" className="py-14 sm:py-24 px-4 sm:px-6 bg-white/30 dark:bg-slate-900/20 border-y border-slate-200 dark:border-slate-800/60">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <span className="text-amber-400 font-bold text-sm uppercase tracking-widest">SaaS Pricing Plans</span>
-            <h2 className="text-4xl md:text-5xl font-black mt-3 tracking-tight">Simple, transparent pricing</h2>
-            <p className="text-slate-400 mt-3 max-w-xl mx-auto leading-relaxed">
+          <div className="text-center mb-8 sm:mb-10">
+            <span className="text-amber-400 font-bold text-xs sm:text-sm uppercase tracking-widest">SaaS Pricing Plans</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black mt-2.5 sm:mt-3 tracking-tight">Simple, transparent pricing</h2>
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-3 max-w-xl mx-auto leading-relaxed">
               14-day full feature free trial on all plans. Scale seamlessly as your campus grows.
             </p>
 
             {/* Monthly / Annual Billing Toggle */}
-            <div className="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 mt-6 shadow-inner">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 mt-6 shadow-inner max-w-full">
               <button
                 type="button"
                 onClick={() => setLandingBillingCycle('monthly')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition ${landingBillingCycle === 'monthly' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'}`}
+                className={`px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition whitespace-nowrap ${landingBillingCycle === 'monthly' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
               >
-                Monthly Billing
+                Monthly
               </button>
               <button
                 type="button"
                 onClick={() => setLandingBillingCycle('annual')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${landingBillingCycle === 'annual' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'}`}
+                className={`px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${landingBillingCycle === 'annual' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
               >
-                <span>Annual Billing</span>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-black">SAVE 20%</span>
+                <span>Annual</span>
+                <span className="text-[10px] bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 px-2 py-0.5 rounded-full font-black">SAVE 20%</span>
               </button>
             </div>
           </div>
@@ -645,20 +721,20 @@ export default function LandingPage() {
           </div>
 
           {/* Enterprise Compliance Guarantee Footer */}
-          <div className="mt-12 p-6 rounded-2xl bg-slate-50/50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div className="flex items-center gap-3">
+          <div className="mt-8 sm:mt-12 p-4 sm:p-6 rounded-2xl bg-slate-50/50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+            <div className="flex items-start sm:items-center gap-3">
               <span className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg shrink-0">
                 <FaUserShield />
               </span>
               <div>
                 <p className="font-bold text-slate-800 dark:text-slate-200">Guaranteed Enterprise Data Privacy & Security</p>
-                <p className="text-xxs text-slate-500">Every institution runs in an isolated tenant environment with automated backups & zero cross-leakage.</p>
+                <p className="text-xxs text-slate-500 mt-0.5">Every institution runs in an isolated tenant environment with automated backups & zero cross-leakage.</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 shrink-0 text-xxs font-mono text-slate-400">
-              <span>● FERPA Compliant</span>
-              <span>● SOC2 Type II</span>
-              <span>● GDPR Ready</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span className="whitespace-nowrap">● FERPA</span>
+              <span className="whitespace-nowrap">● SOC2 Type II</span>
+              <span className="whitespace-nowrap">● GDPR</span>
             </div>
           </div>
 
@@ -666,11 +742,11 @@ export default function LandingPage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-24 px-6">
+      <section className="py-14 sm:py-24 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="text-cyan-400 font-bold text-sm uppercase tracking-widest">Testimonials</span>
-            <h2 className="text-4xl md:text-5xl font-black mt-3 tracking-tight">Trusted by teams globally</h2>
+          <div className="text-center mb-10 sm:mb-14">
+            <span className="text-cyan-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Testimonials</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black mt-2.5 sm:mt-3 tracking-tight">Trusted by teams globally</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -703,11 +779,11 @@ export default function LandingPage() {
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="py-24 px-6 bg-white/30 dark:bg-slate-900/20 border-t border-slate-200 dark:border-slate-800/60">
+      <section id="faq" className="py-14 sm:py-24 px-4 sm:px-6 bg-white/30 dark:bg-slate-900/20 border-t border-slate-200 dark:border-slate-800/60">
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="text-purple-400 font-bold text-sm uppercase tracking-widest">FAQ</span>
-            <h2 className="text-4xl md:text-5xl font-black mt-3 tracking-tight">Common questions</h2>
+          <div className="text-center mb-10 sm:mb-14">
+            <span className="text-purple-400 font-bold text-xs sm:text-sm uppercase tracking-widest">FAQ</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black mt-2.5 sm:mt-3 tracking-tight">Common questions</h2>
           </div>
 
           <div className="flex flex-col gap-3">
@@ -746,22 +822,22 @@ export default function LandingPage() {
       </section>
 
       {/* CTA BANNER */}
-      <section className="py-24 px-6">
+      <section className="py-14 sm:py-24 px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="max-w-4xl mx-auto rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-12 text-center text-white relative overflow-hidden shadow-2xl"
+          className="max-w-4xl mx-auto rounded-2xl sm:rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-7 sm:p-12 text-center text-white relative overflow-hidden shadow-2xl"
         >
           <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
           <div className="relative z-10">
-            <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">Ready to modernize your organization?</h2>
-            <p className="text-indigo-100 mb-8 max-w-xl mx-auto leading-relaxed">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black mb-3 sm:mb-4 tracking-tight">Ready to modernize your organization?</h2>
+            <p className="text-sm sm:text-base text-indigo-100 mb-6 sm:mb-8 max-w-xl mx-auto leading-relaxed">
               Join hundreds of teams using EduVerse ERP to unify operations, automate approvals, and unlock AI-powered insights.
             </p>
             <button 
               onClick={() => navigate('/register')}
-              className="bg-white text-indigo-600 font-extrabold px-8 py-4 rounded-2xl hover:bg-indigo-50 transition shadow-lg text-sm flex items-center gap-2 mx-auto"
+              className="w-full sm:w-auto justify-center bg-white text-indigo-600 font-extrabold px-8 py-3.5 sm:py-4 rounded-2xl hover:bg-indigo-50 transition shadow-lg text-sm flex items-center gap-2 mx-auto"
             >
               Get Started Free <FaArrowRight />
             </button>

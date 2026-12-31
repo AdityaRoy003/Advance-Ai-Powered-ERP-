@@ -67,31 +67,33 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col justify-between relative p-4 sm:p-6 overflow-hidden ${theme === 'dark' ? 'bg-[#090d16]' : 'bg-slate-50'}`}>
+    <div className={`min-h-[100dvh] flex flex-col justify-between relative overflow-x-hidden ${theme === 'dark' ? 'bg-[#090d16]' : 'bg-slate-50'}`}>
       <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-pink-500/10 rounded-full blur-[80px] pointer-events-none" />
 
-      <Link 
-        to="/login" 
-        className="absolute top-6 left-6 flex items-center gap-2 font-semibold text-slate-500 hover:text-indigo-600 transition text-sm z-10"
-      >
-        <FaArrowLeft /> Back to login
-      </Link>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
+        <Link 
+          to="/login" 
+          className="inline-flex items-center gap-2 py-1.5 font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-500 transition text-sm"
+        >
+          <FaArrowLeft size={13} /> Back to login
+        </Link>
+      </div>
 
-      <div className="my-auto w-full flex items-center justify-center py-6">
+      <div className="my-auto w-full flex items-center justify-center px-4 sm:px-6 py-5 sm:py-8">
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.35 }}
           className="w-full max-w-md"
         >
-        <div className="p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]/80 backdrop-blur-md shadow-2xl flex flex-col gap-6">
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]/85 backdrop-blur-md shadow-2xl flex flex-col gap-5 sm:gap-6">
           <div className="text-center flex flex-col items-center">
-            <div className="bg-indigo-600/20 p-4 rounded-full text-indigo-400 mb-4 animate-pulse">
-              <FaKey className="text-2xl" />
+            <div className="bg-indigo-600/20 p-3.5 sm:p-4 rounded-full text-indigo-400 mb-3 sm:mb-4 animate-pulse">
+              <FaKey className="text-xl sm:text-2xl" />
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight">Reset Password</h2>
-            <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Reset Password</h2>
+            <p className="text-slate-500 dark:text-slate-400 text-xs mt-1 max-w-xs">
               {step === 1 ? 'Enter your email to receive a 6-digit verification OTP' : 'Enter the 6-digit OTP code and choose your new password'}
             </p>
           </div>

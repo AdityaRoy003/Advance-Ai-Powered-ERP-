@@ -145,14 +145,14 @@ export default function EduVerseLogo3D({
       {/* ─── Typography Branding ─── */}
       {showText && (
         <div className="flex flex-col text-left min-w-0">
-          <div className="flex items-center gap-1.5 leading-none">
-            <span className={`font-black tracking-tight ${currentSize.text} bg-gradient-to-r from-white via-indigo-100 to-cyan-200 dark:from-white dark:via-slate-100 dark:to-cyan-200 bg-clip-text text-transparent group-hover:from-cyan-300 group-hover:to-indigo-300 transition-all duration-300`}>
+          <div className="flex items-center gap-1 sm:gap-1.5 leading-none whitespace-nowrap">
+            <span className={`font-black tracking-tight ${currentSize.text} bg-gradient-to-r from-slate-900 via-indigo-900 to-indigo-700 dark:from-white dark:via-slate-100 dark:to-cyan-200 bg-clip-text text-transparent group-hover:from-cyan-500 group-hover:to-indigo-500 dark:group-hover:from-cyan-300 dark:group-hover:to-indigo-300 transition-all duration-300`}>
               EduVerse
             </span>
-            <span className={`font-black ${currentSize.text} bg-gradient-to-r from-cyan-400 to-indigo-500 bg-clip-text text-transparent`}>
+            <span className={`font-black ${currentSize.text} bg-gradient-to-r from-cyan-500 to-indigo-500 dark:from-cyan-400 dark:to-indigo-500 bg-clip-text text-transparent`}>
               AI
             </span>
-            <span className={`px-1.5 py-0.5 rounded-md font-mono font-bold uppercase bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 ${currentSize.badge}`}>
+            <span className={`hidden sm:inline-flex px-1.5 py-0.5 rounded-md font-mono font-bold uppercase bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 border border-indigo-500/25 ${currentSize.badge}`}>
               ERP
             </span>
           </div>
